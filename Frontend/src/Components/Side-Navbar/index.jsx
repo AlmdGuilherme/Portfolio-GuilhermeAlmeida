@@ -15,7 +15,7 @@ export default function SideNavbar() {
               02 - Projetos
             </span>
           </a>
-          <a href='#certification'>
+          {/* <a href='#certification'>
             <span className={`font-[PramukhRounded-Regular]`}>
               03 - Certificados
             </span>
@@ -24,7 +24,7 @@ export default function SideNavbar() {
             <span className={`font-[PramukhRounded-Regular]`}>
               04 - Experiência
             </span>
-          </a>
+          </a> */}
         </ul>
       </nav>
     </>

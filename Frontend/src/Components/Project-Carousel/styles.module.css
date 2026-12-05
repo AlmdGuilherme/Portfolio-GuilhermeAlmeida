@@ -1,20 +1,68 @@
 .project-carousel {
-  display: flex;
   width: 100%;
-  gap: 1rem;
+  height: 70dvh;
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+  justify-content: center;
 
   .left-wrapper {
-    height: 40rem;
-    width: 25rem;
+    flex: 0.7;
     display: flex;
-    flex-shrink: 0;
-    flex-direction: column;
-    align-items: center;
+    height: 100%;
   }
 
   .right-wrapper {
-    height: 40rem;
-    flex: 1;
-    min-width: 0;
+    flex: 0.3;
+    height: 100%;
+    background-color: rgba(13, 11, 11, 0.93);
+    border: 1px solid rgba(100, 13, 20, 1);
+    display: flex;
+    flex-direction: column;
+
+    .project-list {
+      display: flex;
+      flex-direction: column;
+
+      .card-list {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding-left: 1.5rem;
+        height: 3.5rem;
+        border-bottom: 1px solid rgba(100, 13, 20, 1);
+        cursor: pointer;
+        color: #8c857d;
+        transition: 0.3s;
+
+        span {
+          font-size: 1.75rem;
+        }
+
+        p {
+          font-size: 1.5rem;
+        }
+
+        > * {
+          font-family: "Barlow Condensed", sans-serif;
+          font-weight: bold;
+        }
+
+        &:hover {
+          color: rgba(100, 13, 20, 1) ;
+          background-color: rgba(100, 13, 20, .20);
+        }
+      }
+
+      .active-card {
+        span {
+          color: #e5424c;
+        }
+
+        p {
+          color: #cac2b5;
+        }
+      }
+    }
   }
 }

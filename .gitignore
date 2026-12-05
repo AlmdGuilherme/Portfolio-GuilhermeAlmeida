@@ -29,3 +29,5 @@ tmp/
 .vscode/
 .idea/
 *.iml
+.vercel
+.env*

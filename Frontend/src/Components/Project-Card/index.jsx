@@ -1,58 +1,79 @@
 import { Link } from 'react-router-dom'
 import styles from './styles.module.css'
+import SocialMediaButton from '../Social-Media-Button'
+import { FiArrowRight } from "react-icons/fi";
 
-export default function ProjectCard({ id, name, situation, team, description, image, my_role, back_func, advance_func, year, active_project, total_projects }) {
-  const progressPercentage = ((active_project + 1) / total_projects) * 100;
+export default function ProjectCard({ id, name, description, year, situation, team, role, link, index, techs }) {
+
+  const identifyPlatform = (link) => {
+    if (typeof link !== "string" || !link.trim()) return null;
+    const platforms = ["github", "gitlab", "figma"]
+    for (let platform of platforms) {
+      if (link.includes(platform)) return platform;
+    }
+  }
+  const linkPlat = identifyPlatform(link)
+  const icons = {
+    "github": <svg viewBox="0 0 15 15" xmlns="http://www.w3.org/2000/svg">
+      <path d="M9.35804 2.14505C8.13569 1.86069 6.86438 1.86069 5.64204 2.14505C4.93604 1.71205 4.39704 1.51305 4.00504 1.42905C3.83769 1.39156 3.66652 1.37378 3.49504 1.37605C3.41702 1.3784 3.33937 1.38777 3.26304 1.40405L3.25304 1.40605L3.24904 1.40805H3.24604L3.38304 1.88905L3.24604 1.40905C3.17578 1.4289 3.11073 1.4639 3.05545 1.51158C3.00016 1.55926 2.95599 1.61847 2.92604 1.68505C2.63101 2.34575 2.5748 3.08846 2.76704 3.78605C2.26888 4.38924 1.99752 5.14775 2.00004 5.93005C2.00004 7.48305 2.45804 8.52705 3.23904 9.19805C3.78604 9.66805 4.45004 9.91805 5.11604 10.061C5.01006 10.3686 4.97053 10.6951 5.00004 11.019V11.617C4.59304 11.702 4.31104 11.675 4.11004 11.609C3.85904 11.526 3.66604 11.359 3.48104 11.119C3.3846 10.9895 3.29449 10.8553 3.21104 10.717L3.15404 10.624C3.08213 10.5043 3.00744 10.3863 2.93004 10.27C2.74004 9.98905 2.45804 9.63705 2.00204 9.51705L1.51804 9.39005L1.26404 10.358L1.74804 10.485C1.82804 10.505 1.93204 10.58 2.10304 10.831C2.16893 10.9301 2.23228 11.0308 2.29304 11.133L2.36104 11.243C2.45504 11.395 2.56304 11.563 2.68804 11.727C2.94104 12.057 3.28604 12.39 3.79804 12.559C4.14804 12.675 4.54604 12.703 5.00004 12.633V14.5C5.00004 14.6327 5.05272 14.7598 5.14648 14.8536C5.24025 14.9474 5.36743 15 5.50004 15H9.50004C9.63265 15 9.75982 14.9474 9.85359 14.8536C9.94736 14.7598 10 14.6327 10 14.5V10.938C10 10.622 9.98604 10.333 9.89704 10.064C10.56 9.92405 11.219 9.67405 11.763 9.20405C12.543 8.52805 13 7.47405 13 5.91205V5.91105C12.9979 5.13515 12.7264 4.38407 12.232 3.78605C12.424 3.08878 12.3678 2.34646 12.073 1.68605C12.0433 1.61939 11.9993 1.56005 11.9442 1.5122C11.8891 1.46435 11.8242 1.42914 11.754 1.40905L11.617 1.88905C11.754 1.40905 11.753 1.40905 11.752 1.40905L11.75 1.40805L11.746 1.40605L11.737 1.40405L11.662 1.38905C11.6098 1.38054 11.557 1.37619 11.504 1.37605C11.3326 1.37378 11.1614 1.39156 10.994 1.42905C10.603 1.51305 10.064 1.71205 9.35804 2.14505Z" />
+    </svg>,
+    "gitlab": <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M7.18748 13.0313L2.8281 9.75001C2.29685 9.35417 1.94268 8.83334 1.7656 8.18751C1.58852 7.54167 1.61977 6.90626 1.85935 6.28126L3.4531 2.14063C3.48435 2.0573 3.53643 1.9923 3.60935 1.94563C3.68227 1.89896 3.76039 1.87542 3.84373 1.87501C3.92706 1.87459 4.00789 1.89813 4.08623 1.94563C4.16456 1.99313 4.21914 2.06855 4.24998 2.17188L5.3281 5.46876H9.67185L10.75 2.17188C10.7812 2.06771 10.836 1.99209 10.9144 1.94501C10.9927 1.89792 11.0733 1.87459 11.1562 1.87501C11.2391 1.87542 11.3173 1.89896 11.3906 1.94563C11.4639 1.9923 11.516 2.0573 11.5469 2.14063L13.125 6.28126C13.3646 6.90626 13.3958 7.54167 13.2187 8.18751C13.0416 8.83334 12.6875 9.35417 12.1562 9.75001L7.78123 13.0313C7.69789 13.0938 7.59893 13.125 7.48435 13.125C7.36977 13.125 7.27081 13.0938 7.18748 13.0313Z" />
+    </svg>,
+    "figma": <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8.00002 8.0005C8.00002 4.446 13.3335 4.446 13.3335 8.0005C13.3335 11.555 8.00002 11.555 8.00002 8.0005ZM2.66652 13.334C2.66632 12.9838 2.73516 12.6369 2.86909 12.3133C3.00302 11.9897 3.19943 11.6957 3.44708 11.4481C3.69472 11.2004 3.98875 11.004 4.31236 10.8701C4.63596 10.7361 4.98279 10.6673 5.33302 10.6675H7.99952V13.334C7.99952 16.8885 2.66602 16.8885 2.66602 13.334H2.66652ZM8.00002 0.000500422V5.334H10.6665C14.221 5.334 14.221 0.000500422 10.6665 0.000500422H8.00002ZM2.66652 2.667C2.66632 3.01723 2.73516 3.36406 2.86909 3.68766C3.00302 4.01126 3.19943 4.30529 3.44708 4.55294C3.69472 4.80059 3.98875 4.99699 4.31236 5.13093C4.63596 5.26486 4.98279 5.3337 5.33302 5.3335H7.99952V4.22415e-07H5.33302C4.98279 -0.000196758 4.63596 0.0686397 4.31236 0.202574C3.98875 0.336508 3.69472 0.532914 3.44708 0.78056C3.19943 1.02821 3.00302 1.32224 2.86909 1.64584C2.73516 1.96945 2.66632 2.31628 2.66652 2.6665V2.667ZM2.66652 8.0005C2.66632 8.35073 2.73516 8.69756 2.86909 9.02116C3.00302 9.34476 3.19943 9.63879 3.44708 9.88644C3.69472 10.1341 3.98875 10.3305 4.31236 10.4644C4.63596 10.5984 4.98279 10.6677 5.33302 10.6675H7.99952V5.3335H5.33302C4.98279 5.3333 4.63596 5.40214 4.31236 5.53607C3.98875 5.67001 3.69472 5.86641 3.44708 6.11406C3.19943 6.36171 3.00302 6.65574 2.86909 6.97934C2.73516 7.30295 2.66632 7.64977 2.66652 8V8.0005Z" />
+    </svg>
+  }
+
+  const shownTechs = techs.length > 5 ? techs.slice(0, 5) : techs
+  const notUsed = techs.length > 5 ? techs.slice(5, techs.length) : null
+
   return (
     <>
-      <div className={styles["project-card"]} key={id}>
-        <div className='flex flex-col w-[95%] gap-1 items-start justify-center'>
-          <p className={styles["project-year"]}>{year}</p>
-          <h2 className={styles["project-title"]}>{name}</h2>
+      <div className={styles["project-card"]}>
+        <div className={styles["main-data"]}>
+          <p className={styles["numeration"]}>{index}</p>
+          <span className={styles["project-year"]}>{year}</span>
+          <p className={styles["project-title"]}>{name}</p>
           <p className={styles["project-description"]}>{description}</p>
         </div>
-        <hr className='border-1 border-[#3D292B] w-[95%] rounded-full' />
-        <div className='flex w-[95%] items-start justify-center gap-2'>
-          <div className={styles["project-data"]}>
+        <div className={styles["tech-list"]}>
+          {shownTechs && shownTechs.map((tech, index) => (
+            <p key={index}>
+              {tech}
+            </p>
+          ))}
+          {notUsed && (
+            <p>+{notUsed.length}</p>
+          )}
+        </div>
+        <div className={styles["secondary-data"]}>
+          <div className={styles["individual-data"]}>
             <label>Situação</label>
             <p>{situation}</p>
           </div>
-          <div className={styles["project-data"]}>
+          <div className={styles["individual-data"]}>
             <label>Equipe</label>
             <p>{team}</p>
           </div>
-          <div className={styles["project-data"]}>
+          <div className={styles["individual-data"]}>
             <label>Função</label>
-            <p>{my_role}</p>
+            <p>{role}</p>
           </div>
         </div>
-        <hr className='border-1 border-[#3D292B] w-[95%] rounded-full' />
-        <div className='flex w-[95%] items-center justify-between h-[3rem] mt-auto gap-8'>
-          <div className='flex gap-2'>
-            <button className={styles["card-button"]} onClick={back_func}>
-              <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M7.49952 3.12451L3.12402 7.50001L7.49952 11.8755M3.12402 7.50001H11.875" strokeLinecap="round" />
-              </svg>
-            </button>
-            <button className={styles["card-button"]} onClick={advance_func}>
-              <svg viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3.12402 7.50001H11.875M7.49952 11.8755L11.875 7.50001L7.49952 3.12451" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </button>
-          </div>
-          <div className={styles['projects-progress']}>
-            <p className='font-[PramukhRounded-Regular]'>
-              {String(active_project + 1).padStart(2, "0")}
-              {"/"}
-              {String(total_projects).padStart(2, "0")}
-            </p>
-            <span className="w-full h-1 bg-[#3D292B] block overflow-hidden">
-              <span
-                className="h-full bg-[#E1535E] block transition-all duration-300"
-                style={{ width: `${progressPercentage}%` }}
-              />
-            </span>
-          </div>
+        <div className={styles['redirect-section']}>
+          {link && (
+            <SocialMediaButton
+              link={link}
+              icon={icons[linkPlat]}
+            />
+          )}
+          <button className={styles["redirect-button"]}>
+            <FiArrowRight size={18} strokeWidth={3} className={styles["button-icon"]} />
+            <Link to={`/project/${id}`}className={styles["button-text"]}>
+              Ver Linkrojeto
+            </Link>
+          </button>
         </div>
       </div>
     </>

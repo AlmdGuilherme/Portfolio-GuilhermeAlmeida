@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useState } from 'react';
+import { act, useEffect, useReducer, useState } from 'react';
 import { ProjectService } from '../../Services/ProjectService'
 import styles from './styles.module.css';
 import ProjectCard from '../Project-Card';
@@ -48,34 +48,45 @@ export default function ProjectsCarousel() {
     loadProjects()
   }, [])
 
-  const nextProject = () => {
-    setActiveIndex((prevIndex) => (prevIndex + 1) % state?.projects.length ?? 0)
-  }
-
-  const previousProject = () => {
-    setActiveIndex((prevIndex) => prevIndex === 0 ? state?.projects.length - 1 : prevIndex - 1)
-  }
-
-
   return (
     <>
       <div className={styles["project-carousel"]}>
         <div className={styles["left-wrapper"]}>
-          <ProjectCard
-            year={state?.projects[activeIndex]?.ano}
-            name={state?.projects[activeIndex]?.nome}
-            description={state?.projects[activeIndex]?.descricao}
-            situation={state?.projects[activeIndex]?.situacao}
-            team={state?.projects[activeIndex]?.time}
-            my_role={state?.projects[activeIndex]?.funcao}
-            advance_func={nextProject}
-            back_func={previousProject}
-            active_project={activeIndex}
-            total_projects={state?.projects.length ?? 0}
-          />
+          {state.loading ? (
+            <>
+            {/* <ProjectCard/> */}
+            </>
+          ) : (
+            <ProjectCard
+              id={state?.projects[activeIndex]["id"]}
+              name={state?.projects[activeIndex]["nome"]}
+              description={state?.projects[activeIndex]["descricao"]}
+              year={state?.projects[activeIndex]["ano"]}
+              situation={state?.projects[activeIndex]["situacao"]}
+              team={state?.projects[activeIndex]["time"]}
+              role={state?.projects[activeIndex]["funcao"]}
+              link={state?.projects[activeIndex]["link"]}
+              index={String(activeIndex + 1).padStart(2, "0")}
+              techs={state?.projects[activeIndex]["stack"]}
+            />
+          )}
         </div>
-        <div className={styles['right-wrapper']}>
-          <ProjectPanel />
+        <div className={styles["right-wrapper"]}>
+          <div className={styles["project-list"]}>
+            {state?.projects && state?.projects.map((proj, index) => (
+              <>
+                <div 
+                  className={`${styles["card-list"]} ${activeIndex === index && styles['active-card']}`}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <p>
+                    {proj["nome"]}
+                  </p>
+                </div>
+              </>
+            ))}
+          </div>
         </div>
       </div>
     </>

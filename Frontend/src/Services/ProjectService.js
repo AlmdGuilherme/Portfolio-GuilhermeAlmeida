@@ -23,7 +23,7 @@ export class ProjectService {
 
   async FetchProjectById(id) {
     try {
-      const response = await fetch(`${this.baseUrl}/${id}`, {
+      const response = await fetch(`${this.baseUrl}/projetos/${id}`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json'

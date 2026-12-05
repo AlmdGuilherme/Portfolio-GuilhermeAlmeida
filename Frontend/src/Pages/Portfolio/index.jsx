@@ -4,15 +4,12 @@ import { useGSAP } from '@gsap/react'
 import BackgroundEffect from "../../Components/Background-Effect"
 import AnimatedButton from "../../Components/Animatesd-Button"
 import SocialMediaButton from "../../Components/Social-Media-Button"
-import LandingCard from "../../Components/Landing-Card"
-import AnimatedIcon from "../../Components/Animated-Icon"
-import ResumeCard from '../../Components/Resume-Card'
 import { FiSearch } from "react-icons/fi";
 import AnimatedArrow from "../../Components/Animated-Arrow"
 import SideNavbar from "../../Components/Side-Navbar"
 import { StackService } from "../../Services/StackService"
-import StackIcon from "../../Components/Stack-Icon"
 import ProjectCarousel from "../../Components/Project-Carousel"
+import ExperienceList from "../../Components/Experience-List"
 
 const initialState = {
   loading: true,
@@ -142,65 +139,46 @@ export default function Portfolio() {
                 Atualmente, curso Desenvolvimento de Software Multiplataforma na FATEC SJC e atuo como Engenheiro de Dados na Dataside.
                 Combinando aprendizado acadêmico com especializações constantes em Full Stack, Python e Java, focando em transformar problemas complexos em sistemas eficientes e escaláveis.
               </p>
-              <div className="flex flex-col gap-2">
-                <p className="text-3xl font-[PramukhRounded-Bold] tracking-widest text-[#808080] uppercase w-fit">
-                  Tecnologias
-                </p>
-                {state.loading ? (
-                  <>
-                    <p>Carregando...</p>
-                  </>
-                ) : state.error ? (
-                  <>
-                    <p>Erro</p>
-                  </>
-                ) : (
-                  <>
-                    <div className="flex flex-col w-full gap-2">
-                      <p className="text-[1.75rem] font-[PramukhRounded-Bold] tracking-widest text-[#640D14] uppercase w-fit">
-                        Frontend
-                      </p>
-                      <div className="flex w-full flex-wrap gap-y-4 gap-x-2">
-                        {state.stacks && frontendStack.map((stack) => (
-                          <StackIcon key={stack.id} nome={stack.nome} icone={stack.icone} />
-                        ))}
-                      </div>
-                      <p className="text-[1.75rem] font-[PramukhRounded-Bold] tracking-widest text-[#640D14] uppercase w-fit">
-                        Backend
-                      </p>
-                      <div className="flex w-full flex-wrap gap-y-4 gap-x-2">
-                        {state.stacks && backendStack.map((stack) => (
-                          <StackIcon key={stack.id} nome={stack.nome} icone={stack.icone} />
-                        ))}
-                      </div>
-                      <p className="text-[1.75rem] font-[PramukhRounded-Bold] tracking-widest text-[#640D14] uppercase w-fit">
-                        Database & Software
-                      </p>
-                      <div className="flex w-full flex-wrap gap-y-4 gap-x-2">
-                        {state.stacks && databaseAndSoftwareStack.map((stack) => (
-                          <StackIcon key={stack.id} nome={stack.nome} icone={stack.icone} />
-                        ))}
-                      </div>
-                    </div>
-                  </>
-                )}
-              </div>
             </div>
             <div className="w-[42%] flex items-center justify-center">
+              <div className="w-full h-auto flex items-center justify-center">
+                
+              </div>
             </div>
           </div>
         </div>
-        <div className="w-full flex flex-col gap-4 px-14 pb-10">
+        <div className="w-full flex flex-col gap-4 px-14 pb-10" id="projects">
           <p className="text-3xl font-[PramukhRounded-Bold] tracking-widest text-[#640D14] uppercase">
             02 - Projetos
           </p>
           <div className="w-full flex flex-col">
-            <div className="flex flex-col items-start w-full gap-4" id="projects">
+            <div className="flex flex-col items-start w-full gap-4">
               <h1 className="text-6xl text-[#CAC2B5]">Código em ação</h1>
               <ProjectCarousel /> 
             </div>
           </div>
         </div>
+        {/* <div className="w-full flex flex-col gap-4 px-14 pb-10" id="certification">
+          <p className="text-3xl font-[PramukhRounded-Bold] tracking-widest text-[#640D14] uppercase">
+            03 - Certificados
+          </p>
+          <div className="w-full flex flex-col">
+            <div className="flex flex-col items-start w-full gap-4">
+              <h1 className="text-6xl text-[#CAC2B5]">Evolução certificada</h1>
+            </div>
+          </div>
+        </div>
+        <div className="w-full flex flex-col gap-4 px-14 pb-10" id="experience">
+          <p className="text-3xl font-[PramukhRounded-Bold] tracking-widest text-[#640D14] uppercase">
+            04 - Experiência
+          </p>
+          <div className="w-full flex flex-col">
+            <div className="flex flex-col items-start w-full gap-4">
+              <h1 className="text-6xl text-[#CAC2B5]">Passos percorridos</h1>
+                <ExperienceList/>
+            </div>
+          </div>
+        </div> */}
       </div>
     </>
   )

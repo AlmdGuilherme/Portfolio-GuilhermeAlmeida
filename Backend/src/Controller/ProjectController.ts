@@ -24,9 +24,8 @@ export class ProjectController {
     try {
       const {id} = request.params as {id: number}
 
-      if (isNaN(Number(id))) {
-        return reply.status(400).send({message: "ID Inválido"})
-      }
+      if (isNaN(Number(id))) return reply.status(400).send({message: "ID Inválido"});
+      
 
       const project = await this.projectService.fetchProjectById(id)
 

@@ -1,0 +1,30 @@
+.experience-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #CAC2B5;
+    width: 100%;
+
+    .experience-data {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+
+        img {
+            height: 4rem;
+            width: 4rem;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        p {
+            font-size: 1.25rem;
+        }
+    }
+
+
+    .experience-date {
+        display: flex;
+        gap: .5rem;
+    }
+}

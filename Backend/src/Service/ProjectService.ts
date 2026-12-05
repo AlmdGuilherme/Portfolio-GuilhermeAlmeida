@@ -4,7 +4,7 @@ export class ProjectService {
   async fetchProjects() {
     try {
       const { data, error } = await supabase.from('Project')
-        .select('id, situation, image, team, name, description, my_role, link, project_cover')
+        .select('id, name, description, situation, image, my_role, team, link, project_year, techs')
         .order('id', { ascending: true })
 
       if (error) {
@@ -18,10 +18,11 @@ export class ProjectService {
         descricao: project.description,
         situacao: project.situation,
         imagem: project.image,
-        capa: project.project_cover,
         funcao: project.my_role,
         time: project.team,
-        link: project.link
+        link: project.link,
+        ano: project.project_year,
+        stack: project.techs
       }));
 
       return formattedProjects;

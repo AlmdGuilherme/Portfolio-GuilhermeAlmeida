@@ -4,6 +4,7 @@ import fastifyCors from '@fastify/cors'
 import { ProjectController } from './Controller/ProjectController.js'
 import { StackController } from './Controller/StackController.js'
 import { AcademicController } from './Controller/AcademicController.js'
+import { ExperienceController } from './Controller/ExperienceController.js'
 
 class App {
   public app: fastify.FastifyInstance
@@ -42,30 +43,43 @@ class App {
     const projectController = new ProjectController();
     const stackController = new StackController();
     const academicController = new AcademicController();
-
+    const experienceController = new ExperienceController();
+    
     this.app.get('/', async (request, reply) => {
       return reply.status(200).send({
         status: "online",
         message: "API do Portfólio rodando com Fastify + TypeScript!",
         timestamp: new Date().toISOString()
-      })
-    })
+      });
+    });
+
+    this.app.get('/projects', async (request, reply) => {
+      await projectController.FetchProjects(request, reply);
+    });
 
     this.app.get('/projects-background', async (request, reply) => {
-      await projectController.FetchProjects(request, reply)
-    })
+      await projectController.FetchProjects(request, reply);
+    });
 
     this.app.get('/projetos/:id', async (request, reply) => {
-      await projectController.FetchProjectById(request, reply)
-    })
+      await projectController.FetchProjectById(request, reply);
+    });
 
     this.app.get('/my-stack', async (request, reply) => {
-      await stackController.FetchStack(request, reply)
-    })
+      await stackController.FetchStack(request, reply);
+    });
 
     this.app.get('/academic-background', async (request, reply) => {
-      await academicController.FetchTrainingHistory(request, reply)
-    })
+      await academicController.FetchTrainingHistory(request, reply);
+    });
+
+    this.app.get('/professional-experience', async (request, reply) => {
+      await experienceController.FetchExperiences(request, reply);
+    });
+
+    this.app.get('/professional-experience/:id', async (request, reply) => {
+      await experienceController.FetchExperienceById(request, reply);
+    });
   }
 }
 

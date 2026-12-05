@@ -1,143 +1,137 @@
 .project-card {
+  flex: 1;
   height: 100%;
-  width: 100%;
   background-color: rgba(13, 11, 11, 0.93);
-  border: 1px solid rgb(61, 41, 43);
+  border: 1px solid rgba(100, 13, 20, 1);
+  font-family: "Lexend", sans-serif;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  position: relative;
+  align-items: start;
+  justify-content: end;
+  padding: 3rem;
   gap: 1rem;
-  font-family: "Lexend", sans-serif;
-  transition: 0.5s;
-  padding: 0.75rem;
+  position: relative;
 
-  .project-year {
-    color: #e1535e;
-    font-family: "Roboto Mono", monospace;
-    font-weight: bold;
-    font-size: .75rem;
-  }
-
-  .project-title {
-    font-family: "Inter", sans-serif;
-    font-weight: 900;
-    font-size: 2rem;
-    color: #CAC2B5;
-  }
-
-  .project-description {
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: .9rem;
-    font-weight: 500;
-    text-align: justify;
-    color: #A69D94;
-    font-family: "Roboto Mono", monospace;
-  }
-  
-  .project-data {
-    width: 100%;
-    align-items: start;
-    justify-content: center;
+  .main-data {
     display: flex;
     flex-direction: column;
-    /* gap: .5rem; */
+    gap: 0.5rem;
+    width: 75%;
 
-    label {
-      color: #e1535e;
-      font-size: .7rem;
-      font-family: "Roboto Mono", monospace;
-      font-weight: bold;
+    .numeration {
+      letter-spacing: -0.02rem;
+      color: transparent;
+      -webkit-text-stroke: 1.5px #640d14;
+      paint-order: stroke fill;
+      font-size: 8rem;
     }
-    
-    p {
-      font-family: "Inter", sans-serif;
-      font-weight: 700;
-      font-size: .8rem;
-      white-space: nowrap;
-      overflow-x: hidden;
-      text-overflow: ellipsis;
-      width: 7rem;
-      color: #CAC2B5;
+
+    .project-year {
+      color: #e5424c;
+      font-family: monospace;
+      font-size: 0.9rem;
+      font-weight: lighter;
+    }
+
+    .project-title {
+      font-size: 2.5rem;
+      color: #cac2b5;
+    }
+
+    .project-description {
+      text-align: justify;
+      color: #cac2b5;
+      font-family: "Montserrat", sans-serif;
+      font-size: 1rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
   }
 
-  .card-button {
-    width: 3rem;
-    height: 3rem;
-    background-color: #100c0d;
-    border: 1px solid #6d5e5a;
+  .tech-list {
     display: flex;
     align-items: center;
-    justify-content: center;
-    transition: 0.5s;
+    justify-content: start;
+    gap: 1rem;
 
-    svg {
-      width: 1.25rem;
-      height: 1.25rem;
-      stroke: #a69d94;
-      stroke-width: 1.5px;
-      transition: 0.5s;
-    }
-
-    &:hover {
-      background-color: #3a0e11;
-      border: 1px solid #e1535e;
-
-      svg {
-        stroke: #f0ece7;
-      }
+    p {
+      padding: 0.5rem 1rem;
+      background-color: rgba(89, 37, 41, 0.2);
+      border: 1px solid rgba(100, 13, 20, 1);
+      color: rgba(100, 13, 20, 1);
+      cursor: pointer;
     }
   }
 
-  /* .redirect-button {
-    width: 60%;
-    height: 100%;
+  .secondary-data {
+    width: 50%;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    background-color: #100c0d;
-    border: 1px solid #6d5e5a;
-    padding: 0 1.5rem 0 1rem;
-    letter-spacing: 10%;
-    color: #a69d94;
-    transition: 0.5s;
 
-    svg {
-      width: 1rem;
-      height: 1rem;
-      stroke: #a69d94;
-      stroke-width: 1.5px;
-      transition: 0.5s;
-    }
+    .individual-data {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
 
-    &:hover {
-      background-color: #3a0e11;
-      border: 1px solid #e1535e;
-      box-shadow: 0 0 10px 5px #3a0e11;
-      color: #f0ece7;
+      label {
+        color: #e5424c;
+        font-family: monospace;
+        font-size: 0.9rem;
+        font-weight: lighter;
+      }
 
-      svg {
-        stroke: #f0ece7;
-        transform: translateX(15px);
+      p {
+        color: #cac2b5;
+        font-size: 1.5rem;
+        font-family: "Barlow Condensed", sans-serif;
       }
     }
-  } */
+  }
 
-  .projects-progress {
-    flex: 1;
+  .redirect-section {
     display: flex;
-    flex-direction: column; 
-    justify-content: center;
-    align-items: flex-end; 
+    align-items: center;
+    gap: 1rem;
 
-    p {
-      font-size: 1.5rem;
-      letter-spacing: 5px;
-      color: #CAC2B5;
+    .redirect-button {
+      border: 2px solid #640d14;
+      height: 2.8rem;
+      width: fit-content;
+      color: #640d14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0 0.65rem;
+      overflow: hidden;
+      transition:
+        background-color 0.5s ease,
+        box-shadow 0.5s ease,
+        color 0.5s ease;
+
+      .button-icon {
+        flex-shrink: 0;
+        transform: rotate(-45deg);
+        transition: transform 0.35s ease;
+      }
+
+      .button-text {
+        white-space: nowrap;
+        transition: opacity 0.25s ease 0.1s;
+      }
+
+      &:hover {
+        background-color: #640d14;
+        box-shadow: 0 0 5px 0 #640d14;
+        color: #fff;
+
+        .button-icon {
+          transform: rotate(0deg);
+        }
+      }
     }
   }
 }
